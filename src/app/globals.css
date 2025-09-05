@@ -91,7 +91,7 @@
 
   .blaze-container::after {
     content: '';
-    @apply absolute top-0 bottom-0 left-0 right-0;
+    @apply absolute top-0 bottom-0 left-0 right-0 opacity-0;
     border-radius: inherit;
     background: linear-gradient(
       -45deg,
@@ -107,7 +107,7 @@
     );
     background-size: 400% 200%;
     background-position: 100% 100%;
-    transition: background-position 1s ease-out;
+    transition: background-position 1s ease-out, opacity 0.5s ease-out;
   }
 
   .blaze-container:focus-within {
@@ -116,6 +116,7 @@
 
   .blaze-container:focus-within::after {
     background-position: 0% 0%;
+    opacity: 1;
   }
 
   .blaze-textarea-wrapper {
