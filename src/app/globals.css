@@ -85,12 +85,14 @@
 
 @layer components {
   .blaze-container {
-    @apply relative w-full rounded-lg bg-border p-[1px] transition-all duration-300 overflow-hidden;
+    @apply relative w-full p-[1px];
+    border-radius: var(--radius);
   }
 
   .blaze-container::after {
     content: '';
-    @apply absolute top-[-1px] bottom-[-1px] left-[-1px] right-[-1px] rounded-lg;
+    @apply absolute top-0 bottom-0 left-0 right-0;
+    border-radius: inherit;
     background: linear-gradient(
       -45deg,
       hsl(var(--accent)) 0%,
@@ -105,7 +107,7 @@
     );
     background-size: 400% 200%;
     background-position: 0% 0%;
-    transition: background-position 0.5s ease-out;
+    transition: background-position 1s ease-out;
   }
 
   .blaze-container:focus-within {
@@ -117,6 +119,7 @@
   }
 
   .blaze-textarea-wrapper {
-    @apply relative z-10 bg-background rounded-md w-full h-full;
+    @apply relative z-10 bg-background w-full h-full;
+    border-radius: calc(var(--radius) - 1px);
   }
 }
