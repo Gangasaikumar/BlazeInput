@@ -104,7 +104,7 @@
       hsl(var(--border)) 100%
     );
     background-size: 400% 200%;
-    background-position: 100% 100%;
+    background-position: 0% 0%;
     transition: background-position 0.5s ease-out;
   }
 
@@ -113,7 +113,7 @@
   }
 
   .blaze-container:focus-within::after {
-    background-position: 0% 0%;
+    background-position: 100% 100%;
   }
 
   .blaze-textarea-wrapper {
