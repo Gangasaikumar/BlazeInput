@@ -86,10 +86,10 @@
 @layer components {
   @keyframes blaze-flow {
     from {
-      background-position: 200% center;
+      background-position: 100% 0;
     }
     to {
-      background-position: -200% center;
+      background-position: 0 0;
     }
   }
 
@@ -104,17 +104,19 @@
     @apply absolute inset-0 z-0 opacity-0 transition-opacity duration-300;
     background: linear-gradient(
       to left,
-      transparent,
-      hsl(var(--primary)),
-      transparent
+      transparent 0%,
+      hsl(var(--primary)) 50%,
+      transparent 100%
     );
     background-size: 200% 100%;
-    animation: blaze-flow 1.5s linear infinite;
+    background-position: 100% 0;
+    animation: blaze-flow 0.5s linear forwards;
     animation-play-state: paused;
   }
   .blaze-container:focus-within::before {
     @apply opacity-100;
     animation-play-state: running;
+    animation-direction: normal;
   }
   .blaze-textarea-wrapper {
     @apply relative z-10 bg-background rounded-md w-full h-full;
