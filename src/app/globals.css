@@ -28,7 +28,7 @@
     --chart-3: 197 37% 24%;
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
-    --radius: 0.5rem;
+    --radius: 4px;
     --sidebar-background: 0 0% 13.3%;
     --sidebar-foreground: 0 0% 98%;
     --sidebar-primary: 16 100% 50%;
@@ -95,9 +95,9 @@
     border-radius: inherit;
     background: linear-gradient(
       -45deg,
-      hsl(var(--accent)) 0%,
+      #ffd700 0%,
       #ff9100 8%,
-      hsl(var(--primary)) 17%,
+      #ff4500 17%,
       #e62c6d 25%,
       #b25aff 33%,
       hsl(var(--foreground)) 34%,
@@ -106,7 +106,7 @@
       hsl(var(--border)) 100%
     );
     background-size: 400% 200%;
-    background-position: 0% 0%;
+    background-position: 100% 100%;
     transition: background-position 1s ease-out;
   }
 
@@ -115,7 +115,7 @@
   }
 
   .blaze-container:focus-within::after {
-    background-position: 100% 100%;
+    background-position: 0% 0%;
   }
 
   .blaze-textarea-wrapper {
