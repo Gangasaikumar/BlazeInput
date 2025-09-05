@@ -84,40 +84,38 @@
 }
 
 @layer components {
-  @keyframes blaze-flow {
-    from {
-      background-position: 100% 0;
-    }
-    to {
-      background-position: 0 0;
-    }
-  }
-
   .blaze-container {
     @apply relative w-full rounded-lg bg-border p-[1px] transition-all duration-300 overflow-hidden;
   }
-  .blaze-container:focus-within {
-    @apply p-[2px];
-  }
-  .blaze-container::before {
+
+  .blaze-container::after {
     content: '';
-    @apply absolute inset-0 z-0 opacity-0 transition-opacity duration-300;
+    @apply absolute top-[-1px] bottom-[-1px] left-[-1px] right-[-1px] rounded-lg;
     background: linear-gradient(
-      to left,
-      transparent 0%,
-      hsl(var(--primary)) 50%,
-      transparent 100%
+      -45deg,
+      hsl(var(--accent)) 0%,
+      #ff9100 8%,
+      hsl(var(--primary)) 17%,
+      #e62c6d 25%,
+      #b25aff 33%,
+      hsl(var(--foreground)) 34%,
+      hsl(var(--foreground)) 40%,
+      hsl(var(--border)) 45%,
+      hsl(var(--border)) 100%
     );
-    background-size: 200% 100%;
-    background-position: 100% 0;
-    animation: blaze-flow 0.5s linear forwards;
-    animation-play-state: paused;
+    background-size: 400% 200%;
+    background-position: 100% 100%;
+    transition: background-position 0.5s ease-out;
   }
-  .blaze-container:focus-within::before {
-    @apply opacity-100;
-    animation-play-state: running;
-    animation-direction: normal;
+
+  .blaze-container:focus-within {
+    @apply p-[1px];
   }
+
+  .blaze-container:focus-within::after {
+    background-position: 0% 0%;
+  }
+
   .blaze-textarea-wrapper {
     @apply relative z-10 bg-background rounded-md w-full h-full;
   }
