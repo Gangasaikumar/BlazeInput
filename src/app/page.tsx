@@ -12,8 +12,9 @@ export default function Home() {
           <br />
           Click into the input field to ignite the animation.
         </p>
-        <div className="mt-12">
+        <div className="mt-12 flex flex-col gap-4">
           <BlazeInput placeholder="Your prompt ignites here..." />
+          <BlazeInput placeholder="And here as well..." />
         </div>
       </div>
     </main>
